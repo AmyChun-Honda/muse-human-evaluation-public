@@ -14,3 +14,9 @@ Institutional approval and the unresolved payment, data access/retention/sharing
 Replace the Apps Script server code using the matching private FirstPerson package, save it, and deploy a new version. Verify the intended build and the end-to-end study flow before restoring participant access. Updating this GitHub repository does not deploy Apps Script.
 
 The private study bundle, answer data, assignment data, transcripts, message tables and server code are not distributed through this public repository.
+
+## Public entry page
+
+The public landing page is prepared for the current study. For internal testing of the normal participant interface, use [the test entry page](https://amychun-honda.github.io/muse-human-evaluation-public/?test=1) only after deploying the matching Apps Script in preview mode. Test entry does not forward Prolific identifiers. It is not an access-control boundary; do not distribute it as a participant invitation.
+
+The landing page has a `RECRUITMENT_OPEN` switch that is currently false. After institutional approval, final build readiness and live end-to-end verification, set it to true and use the normal Pages URL in the approved Prolific study, with the three invitation parameters. The server's own eligibility, consent and readiness checks must remain enabled. GitHub Pages does not deploy Apps Script.
