@@ -20,7 +20,7 @@ a.start:hover{background:#174f39}a:focus-visible{outline:3px solid #20362c;outli
 <h1>Teammate prediction study</h1>
 <p>Watch recorded cooking games from Player 3’s perspective and predict a teammate’s next task. You do not play the game.</p>
 <p>One practice recording is followed by three evaluation recordings. After each recording, choose the teammate’s next task and rate your confidence.</p>
-<aside id="status" role="status">Checking study availability…</aside>
+<aside id="status" role="status">Opening the evaluation site…</aside>
 <a id="start" class="start" hidden rel="noreferrer">Start study</a>
 <noscript><p>JavaScript is required to use this study entry page.</p></noscript>
 </main>
@@ -32,26 +32,41 @@ const params=new URLSearchParams(location.search);
 const keys=["PROLIFIC_PID","STUDY_ID","SESSION_ID"];
 const invitationPresent=keys.some(k=>params.has(k));
 const invitationComplete=keys.every(k=>/^[\w-]{1,128}$/.test(params.get(k)||""));
-const test=params.get("test")==="1"&&!invitationPresent;
 const status=document.getElementById("status"),button=document.getElementById("start");
-let settled=false;
-function fail(){if(settled)return;settled=true;status.textContent="Study availability could not be verified. Please contact the research team.";}
-const deadline=setTimeout(fail,15000);
-function showLink(url,label){button.href=url;button.textContent=label;button.hidden=false;}
-window.museStudyStatus=function(s){
-  if(settled)return;
-  if(!s||s.protocol!==PROTOCOL||!(/^[a-f0-9]{20}$/.test(s.build))||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
-  settled=true;clearTimeout(deadline);
-  if(test){
-    status.textContent=s.previewOpen?"Interface test only. No Prolific participation or payment.":"Interface test is not available in this deployment.";
-    if(s.previewOpen)showLink(APP_URL,"Open evaluation site (test)");
-  }else if(s.mainOpen&&invitationComplete){
-    const url=new URL(APP_URL);for(const k of keys)url.searchParams.set(k,params.get(k));
-    status.textContent="The study is open.";showLink(url.href,"Start study");
-  }else if(s.mainOpen){status.textContent="Please open the study using your Prolific invitation link.";}
-  else{status.textContent="The study is not accepting participants yet. Please follow the research team's instructions on Prolific.";}
-};
-const script=document.createElement("script");const endpoint=new URL(APP_URL);endpoint.searchParams.set("muse_status","1");endpoint.searchParams.set("_",String(Date.now()));script.src=endpoint.href;script.async=true;script.onerror=fail;script.referrerPolicy="no-referrer";document.head.appendChild(script);
+function enter(url,label){
+  button.href=url;button.textContent=label;button.hidden=false;
+  status.textContent="Opening the evaluation site…";
+  location.replace(url);
+}
+if(!invitationPresent){
+  // A normal direct visit should open the ordinary evaluation interface.
+  // Apps Script itself determines whether this is a preview or a live session.
+  enter(APP_URL,"Open evaluation site");
+}else if(!invitationComplete){
+  status.textContent="Please use the complete invitation link from Prolific.";
+}else{
+  // Do not send real Prolific invitations to a preview-only deployment.
+  status.textContent="Checking study availability…";
+  let settled=false;
+  function fail(){if(settled)return;settled=true;status.textContent="Study availability could not be verified. Please contact the research team.";}
+  const deadline=setTimeout(fail,15000);
+  window.museStudyStatus=function(s){
+    if(settled)return;
+    if(!s||s.protocol!==PROTOCOL||!(/^[a-f0-9]{20}$/.test(s.build))||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
+    settled=true;clearTimeout(deadline);
+    if(s.mainOpen){
+      const url=new URL(APP_URL);
+      for(const k of keys)url.searchParams.set(k,params.get(k));
+      enter(url.href,"Start study");
+    }else{
+      status.textContent="The study is not accepting Prolific submissions at this time. Please contact the research team through Prolific.";
+    }
+  };
+  const script=document.createElement("script");
+  const endpoint=new URL(APP_URL);
+  endpoint.searchParams.set("muse_status","1");endpoint.searchParams.set("_",String(Date.now()));
+  script.src=endpoint.href;script.async=true;script.onerror=fail;script.referrerPolicy="no-referrer";document.head.appendChild(script);
+}
 </script>
 </body>
 </html>
