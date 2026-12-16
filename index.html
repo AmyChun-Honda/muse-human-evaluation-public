@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="study-release-build" content="6c5f4f97d6feb0b76955">
+<meta name="study-release-build" content="3952fed14ba4cddeec67">
 <title>Teammate prediction study</title>
 <style>
 body{margin:0;background:#f1f5f3;font:17px/1.6 system-ui,sans-serif;color:#20362c}
@@ -29,6 +29,7 @@ a.start:hover{background:#174f39}a:focus-visible{outline:3px solid #20362c;outli
 "use strict";
 const APP_URL="https://script.google.com/macros/s/AKfycbyc5mw0NJz2d9TQokk23aYu2io7Lo4Ktt5rzRBsZsmIGAOO25VeYjPOj6Cg3IsK1alC/exec";
 const PROTOCOL="MUSE_FIRST_PERSON_RELEASE_1";
+const EXPECTED_BUILD=document.querySelector('meta[name="study-release-build"]').content;
 const params=new URLSearchParams(location.search);
 const keys=["PROLIFIC_PID","STUDY_ID","SESSION_ID"];
 const invitationPresent=keys.some(k=>params.has(k));
@@ -53,7 +54,7 @@ if(!invitationPresent){
   const deadline=setTimeout(fail,15000);
   window.museStudyStatus=function(s){
     if(settled)return;
-    if(!s||s.protocol!==PROTOCOL||!(/^[a-f0-9]{20}$/.test(s.build))||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
+    if(!s||s.protocol!==PROTOCOL||s.build!==EXPECTED_BUILD||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
     settled=true;clearTimeout(deadline);
     if(s.mainOpen){
       const url=new URL(APP_URL);

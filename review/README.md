@@ -1,19 +1,17 @@
 # MUSE researcher review
 
 ## Release integration
-- Private release build: `6c5f4f97d6feb0b76955` (40-participant balanced allocation, reduced repeated wording in communication messages, 1× default and optional 2× game-speed playback, four comprehension questions, one practice recording and three evaluation recordings).
-- The public entry now queries a read-only status response from the matching Apps Script release. No participant identifiers are sent in that request.
-- A direct visit without Prolific identifiers now immediately opens the ordinary Apps Script evaluation interface. Complete Prolific invitations are forwarded only when the backend reports the main study is open. There is no second GitHub opening switch.
-- The backend launch helper is editor-only. Local validation of the 40-participant allocation, isolation of prior preview enrollment, simulated response storage, and synthetic-video playback passed; live deployment and approval are not verified.
+- Private review build: `3952fed14ba4cddeec67` — five-condition, 50-participant balanced allocation; adjustable practice speed, fixed main-recording speed, full-viewport default, varied attention pop-ups, retained final frame and chat, in-page questions, loading indicators, and expanded instructions.
+- This is a **researcher review build**. Collection-matched 12 × 8 recordings, actual-video checks, the practice source check, and approved consent are pending. Recruitment must remain closed until a verified release is deployed.
+- The public entry checks the matching backend build before forwarding a complete Prolific invitation. A direct visit opens the Apps Script interface. The new interface appears after the researcher redeploys the matching private server code.
+- Local simulated enrollment, response storage, and synthetic-video UI tests passed. Live Apps Script, Google Sheets, game media and human timing have not been verified.
 
-[One-page consent form for researcher review](MUSE_Consent_Review_v5_2.pdf)
+[Updated one-page consent form for researcher review](MUSE_Consent_Review_50.pdf)
 
-The consent review form is not the approved participant document. Finalize institutional approval, the consent terms and the actual-video and end-to-end checks before recruitment.
+This is a review draft, not approved participant consent. Finalize ethics approval, consent terms and the actual-video end-to-end checks before recruitment.
 
 ## Entry URLs
 - [Participant entry](https://amychun-honda.github.io/muse-human-evaluation-public/)
-- Direct visits to the participant entry (including the old `?test=1` link) open the ordinary evaluation interface. Apps Script controls preview versus main enrollment. A preview does not count as a Prolific submission.
+- Direct visits, including the old `?test=1` link, open the ordinary evaluation interface. Apps Script controls preview and main enrollment.
 
-The private release package contains deployment instructions, the launch-check and launch helpers, and the verification scripts. Deploy its server code to the existing Apps Script deployment. GitHub Pages does not deploy Apps Script or publish the Prolific study.
-
-The private study bundle, answer data, assignment data, transcripts, message tables and server code are not distributed through this public repository.
+The private release contains deployment and verification instructions. GitHub Pages does not deploy Apps Script or publish the Prolific study. Do not publish the private study bundle, transcripts, answers, assignments, message tables or server code here.
