@@ -1,10 +1,10 @@
 # MUSE researcher review
 
 ## Release integration
-- Private release build: `ad540a2176a907b18a47` (reduced repeated wording in communication messages, 1× default and optional 2× game-speed playback, four comprehension questions, one practice recording and three evaluation recordings).
+- Private release build: `6c5f4f97d6feb0b76955` (40-participant balanced allocation, reduced repeated wording in communication messages, 1× default and optional 2× game-speed playback, four comprehension questions, one practice recording and three evaluation recordings).
 - The public entry now queries a read-only status response from the matching Apps Script release. No participant identifiers are sent in that request.
 - A direct visit without Prolific identifiers now immediately opens the ordinary Apps Script evaluation interface. Complete Prolific invitations are forwarded only when the backend reports the main study is open. There is no second GitHub opening switch.
-- The backend launch helper is editor-only. Local validation of the release logic, simulated enrollment, and synthetic-video playback at both new speeds passed; live deployment and approval are not verified.
+- The backend launch helper is editor-only. Local validation of the 40-participant allocation, isolation of prior preview enrollment, simulated response storage, and synthetic-video playback passed; live deployment and approval are not verified.
 
 [One-page consent form for researcher review](MUSE_Consent_Review_v5_2.pdf)
 
