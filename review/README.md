@@ -1,17 +1,17 @@
-# MUSE researcher review
+# MUSE / HUMRAC researcher review
 
-## Release integration
-- Private review build: `3952fed14ba4cddeec67` — five-condition, 50-participant balanced allocation; adjustable practice speed, fixed main-recording speed, full-viewport default, varied attention pop-ups, retained final frame and chat, in-page questions, loading indicators, and expanded instructions.
-- This is a **researcher review build**. Collection-matched 12 × 8 recordings, actual-video checks, the practice source check, and approved consent are pending. Recruitment must remain closed until a verified release is deployed.
-- The public entry checks the matching backend build before forwarding a complete Prolific invitation. A direct visit opens the Apps Script interface. The new interface appears after the researcher redeploys the matching private server code.
-- Local simulated enrollment, response storage, and synthetic-video UI tests passed. Live Apps Script, Google Sheets, game media and human timing have not been verified.
+## Current release
+- Private Apps Script build: `51e60b057144c1284e7d`. Five-condition study, 50 balanced participant slots, one practice and three evaluation recordings per participant.
+- The 18 participant-facing 12 × 8 review recordings are stored in `videos/`. See [media manifest](media_manifest_12x8.json). The corrected recording is included. Some videos were re-encoded for efficient web delivery while preserving resolution, frame count, duration and all frame presentation timestamps.
+- The matching private server release contains the revised communication messages and interface. Local browser playback and chat-seek checks with the delivery media passed.
+- **Researcher review only:** the exact collection camera rule, source-state reconciliation, candidate-pool equivalence, live deployment checks and institutional approval are pending. The matching backend blocks main recruitment.
+- The public entry checks the matching backend build before forwarding Prolific invitations. Direct visits open the Apps Script interface. Redeploy the matching private server code to update that interface.
 
-[Updated one-page consent form for researcher review](MUSE_Consent_Review_50.pdf)
+[Consent form for researcher review](MUSE_Consent_Review_50.pdf)
 
-This is a review draft, not approved participant consent. Finalize ethics approval, consent terms and the actual-video end-to-end checks before recruitment.
+This is a review draft, not approved participant consent.
 
-## Entry URLs
-- [Participant entry](https://amychun-honda.github.io/muse-human-evaluation-public/)
-- Direct visits, including the old `?test=1` link, open the ordinary evaluation interface. Apps Script controls preview and main enrollment.
+## Entry
+[Evaluation site](https://amychun-honda.github.io/muse-human-evaluation-public/)
 
-The private release contains deployment and verification instructions. GitHub Pages does not deploy Apps Script or publish the Prolific study. Do not publish the private study bundle, transcripts, answers, assignments, message tables or server code here.
+Private server code, answer keys, assignments, raw logs, and condition-message tables are not distributed in this public repository. GitHub Pages does not deploy Apps Script or launch Prolific. Existing legacy media are retained.

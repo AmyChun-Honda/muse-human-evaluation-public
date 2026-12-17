@@ -1,0 +1,172 @@
+{
+  "build": "51e60b057144c1284e7d",
+  "dimensions": [
+    1600,
+    1000
+  ],
+  "encoding_speed": 0.2,
+  "files": [
+    {
+      "path": "videos/R12_V011.mp4",
+      "bytes": 1898013,
+      "git_blob_sha": "d185c554e36c389d6c4a9f46f20074773e3dbc98",
+      "media_seconds": 175,
+      "frames": 189,
+      "web_reencoded": false,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V023_potfix.mp4",
+      "bytes": 1079807,
+      "git_blob_sha": "828590c5ae79c6a706cb96b6fea2310df8b38bc4",
+      "media_seconds": 225,
+      "frames": 307,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V028.mp4",
+      "bytes": 1174774,
+      "git_blob_sha": "501a3691e62406ff4f9e373859019a38ee9dc139",
+      "media_seconds": 300,
+      "frames": 360,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V029.mp4",
+      "bytes": 2852937,
+      "git_blob_sha": "68b465171505a95e72da4acd96150eefac1ca127",
+      "media_seconds": 175,
+      "frames": 243,
+      "web_reencoded": false,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V030.mp4",
+      "bytes": 1021354,
+      "git_blob_sha": "b9a42ce8902eb1e79644999d4359cd308420dba4",
+      "media_seconds": 300,
+      "frames": 373,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V035.mp4",
+      "bytes": 887689,
+      "git_blob_sha": "e4250bbe8cd1fb13772a9b1399974f56f40fe7f5",
+      "media_seconds": 175,
+      "frames": 270,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V050.mp4",
+      "bytes": 1077417,
+      "git_blob_sha": "365c08a9e800cb39414085ab266d7eb59686c751",
+      "media_seconds": 300,
+      "frames": 331,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V051.mp4",
+      "bytes": 1195431,
+      "git_blob_sha": "ef3593a4ac92cef9cb4247ce11f47e9fa808a049",
+      "media_seconds": 225,
+      "frames": 313,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V052.mp4",
+      "bytes": 895920,
+      "git_blob_sha": "0b9c858830ee25c83e92f698bbbc23b704bb474d",
+      "media_seconds": 275,
+      "frames": 321,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V063.mp4",
+      "bytes": 969604,
+      "git_blob_sha": "56b85eed606cc8128047e35269b3a5774115865c",
+      "media_seconds": 300,
+      "frames": 438,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V071.mp4",
+      "bytes": 1007799,
+      "git_blob_sha": "2dab31a9f58db2f3b6f2d82b5e7f79880a812caf",
+      "media_seconds": 250,
+      "frames": 345,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V084.mp4",
+      "bytes": 1072249,
+      "git_blob_sha": "ffb6a707ae40b106186ca079dd70c1945a183172",
+      "media_seconds": 275,
+      "frames": 420,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V085.mp4",
+      "bytes": 1382670,
+      "git_blob_sha": "bbe3306b52ec22c53e6acbc738b986572211908a",
+      "media_seconds": 275,
+      "frames": 484,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V087.mp4",
+      "bytes": 2757434,
+      "git_blob_sha": "02395118a78eafd3faf787a26a0157d82f8021c5",
+      "media_seconds": 150,
+      "frames": 264,
+      "web_reencoded": false,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V090.mp4",
+      "bytes": 1071767,
+      "git_blob_sha": "64b4bd2d3683e59a964dd0cbe01cfca3a26b21fd",
+      "media_seconds": 200,
+      "frames": 333,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V091.mp4",
+      "bytes": 961678,
+      "git_blob_sha": "28a30cec4d83b65489edc18368583f05b001563c",
+      "media_seconds": 250,
+      "frames": 349,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V098.mp4",
+      "bytes": 1336765,
+      "git_blob_sha": "eb39be9008b0662dde4c08c61fb1cb0fceb92e06",
+      "media_seconds": 300,
+      "frames": 436,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    },
+    {
+      "path": "videos/R12_V103.mp4",
+      "bytes": 1144164,
+      "git_blob_sha": "def19c553f32bf77c8d2d8f14575fe5c736f5860",
+      "media_seconds": 250,
+      "frames": 357,
+      "web_reencoded": true,
+      "frame_timestamps_preserved": true
+    }
+  ]
+}
