@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="study-release-build" content="51e60b057144c1284e7d">
-<title>Teammate prediction study</title>
+<meta name="study-release-build" content="398417fd050ca68552a">
+<title>Teammate understanding and prediction study</title>
 <style>
 body{margin:0;background:#f1f5f3;font:17px/1.6 system-ui,sans-serif;color:#20362c}
 main{max-width:620px;margin:10vh auto;padding:30px;background:white;border:1px solid #dce4df;border-radius:16px}
 h1{font-size:28px;line-height:1.2}aside{padding:14px 16px;background:#eef2f1;border-radius:8px}
 a.start{display:inline-block;padding:12px 22px;margin-top:16px;background:#20684c;color:white;text-decoration:none;border-radius:8px;font-weight:650}
-a.start:hover{background:#174f39}a:focus-visible{outline:3px solid #20362c;outline-offset:4px}
+a.start:hover{background:#174f39}a.start:focus-visible{outline:3px solid #20362c;outline-offset:4px}
 [hidden]{display:none!important}@media(max-width:700px){main{margin:20px}}
 </style>
 </head>
 <body>
 <main>
-<h1>Teammate prediction study</h1>
-<p>Watch recorded cooking games from Player 3’s perspective and predict a teammate’s next task. You do not play the game.</p>
-<p>One practice recording is followed by three evaluation recordings. After each recording, choose the teammate’s next task and rate your confidence.</p>
+<h1>Teammate understanding and prediction study</h1>
+<p>Watch recorded cooking games from Player 3’s perspective. You do not play the game.</p>
+<p>One practice recording is followed by three evaluation recordings. After each recording, predict a teammate’s next task and answer a question about their state at the end of the recording. Rate your confidence in each answer.</p>
 <aside id="status" role="status">Opening the evaluation site…</aside>
 <a id="start" class="start" hidden rel="noreferrer">Start study</a>
 <noscript><p>JavaScript is required to use this study entry page.</p></noscript>
@@ -35,39 +35,22 @@ const keys=["PROLIFIC_PID","STUDY_ID","SESSION_ID"];
 const invitationPresent=keys.some(k=>params.has(k));
 const invitationComplete=keys.every(k=>/^[\w-]{1,128}$/.test(params.get(k)||""));
 const status=document.getElementById("status"),button=document.getElementById("start");
-function enter(url,label){
-  button.href=url;button.textContent=label;button.hidden=false;
-  status.textContent="Opening the evaluation site…";
-  location.replace(url);
-}
-if(!invitationPresent){
-  // A normal direct visit should open the ordinary evaluation interface.
-  // Apps Script itself determines whether this is a preview or a live session.
-  enter(APP_URL,"Open evaluation site");
-}else if(!invitationComplete){
-  status.textContent="Please use the complete invitation link from Prolific.";
-}else{
-  // Do not send real Prolific invitations to a preview-only deployment.
-  status.textContent="Checking study availability…";
-  let settled=false;
-  function fail(){if(settled)return;settled=true;status.textContent="Study availability could not be verified. Please contact the research team.";}
-  const deadline=setTimeout(fail,15000);
-  window.museStudyStatus=function(s){
-    if(settled)return;
-    if(!s||s.protocol!==PROTOCOL||s.build!==EXPECTED_BUILD||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
-    settled=true;clearTimeout(deadline);
-    if(s.mainOpen){
-      const url=new URL(APP_URL);
-      for(const k of keys)url.searchParams.set(k,params.get(k));
-      enter(url.href,"Start study");
-    }else{
-      status.textContent="The study is not accepting Prolific submissions at this time. Please contact the research team through Prolific.";
-    }
-  };
-  const script=document.createElement("script");
-  const endpoint=new URL(APP_URL);
-  endpoint.searchParams.set("muse_status","1");endpoint.searchParams.set("_",String(Date.now()));
-  script.src=endpoint.href;script.async=true;script.onerror=fail;script.referrerPolicy="no-referrer";document.head.appendChild(script);
+function enter(url,label){button.href=url;button.textContent=label;button.hidden=false;status.textContent="Opening the evaluation site…";location.replace(url);}
+if(!invitationPresent){enter(APP_URL,"Open evaluation site");}
+else if(!invitationComplete){status.textContent="Please use the complete invitation link from Prolific.";}
+else{
+ status.textContent="Checking study availability…";
+ let settled=false;
+ function fail(){if(settled)return;settled=true;status.textContent="Study availability could not be verified. Please contact the research team.";}
+ const deadline=setTimeout(fail,15000);
+ window.museStudyStatus=function(s){
+  if(settled)return;
+  if(!s||s.protocol!==PROTOCOL||s.build!==EXPECTED_BUILD||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
+  settled=true;clearTimeout(deadline);
+  if(s.mainOpen){const url=new URL(APP_URL);for(const k of keys)url.searchParams.set(k,params.get(k));enter(url.href,"Start study");}
+  else status.textContent="The study is not accepting Prolific submissions at this time. Please contact the research team through Prolific.";
+ };
+ const script=document.createElement("script"),endpoint=new URL(APP_URL);endpoint.searchParams.set("muse_status","1");endpoint.searchParams.set("_",String(Date.now()));script.src=endpoint.href;script.async=true;script.onerror=fail;script.referrerPolicy="no-referrer";document.head.appendChild(script);
 }
 </script>
 </body>
