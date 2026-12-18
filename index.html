@@ -21,37 +21,18 @@ a.start:hover{background:#174f39}a.start:focus-visible{outline:3px solid #20362c
 <h1>Teammate understanding and prediction study</h1>
 <p>Watch recorded cooking games from Player 3’s perspective. You do not play the game.</p>
 <p>One practice recording is followed by three evaluation recordings. After each recording, predict a teammate’s next task and answer a question about their state at the end of the recording. Rate your confidence in each answer.</p>
-<aside id="status" role="status">Opening the evaluation site…</aside>
-<a id="start" class="start" hidden rel="noreferrer">Start study</a>
+<aside id="status" role="status">Opening the appropriate study entry…</aside>
+<p><a href="./preview/">Researcher preview</a></p><p>For the paid study, use your Prolific invitation.</p>
 <noscript><p>JavaScript is required to use this study entry page.</p></noscript>
 </main>
 <script>
 "use strict";
-const APP_URL="https://script.google.com/macros/s/AKfycbyc5mw0NJz2d9TQokk23aYu2io7Lo4Ktt5rzRBsZsmIGAOO25VeYjPOj6Cg3IsK1alC/exec";
-const PROTOCOL="MUSE_FIRST_PERSON_RELEASE_1";
-const EXPECTED_BUILD=document.querySelector('meta[name="study-release-build"]').content;
-const params=new URLSearchParams(location.search);
-const keys=["PROLIFIC_PID","STUDY_ID","SESSION_ID"];
-const invitationPresent=keys.some(k=>params.has(k));
-const invitationComplete=keys.every(k=>/^[\w-]{1,128}$/.test(params.get(k)||""));
-const status=document.getElementById("status"),button=document.getElementById("start");
-function enter(url,label){button.href=url;button.textContent=label;button.hidden=false;status.textContent="Opening the evaluation site…";location.replace(url);}
-if(!invitationPresent){enter(APP_URL,"Open evaluation site");}
-else if(!invitationComplete){status.textContent="Please use the complete invitation link from Prolific.";}
-else{
- status.textContent="Checking study availability…";
- let settled=false;
- function fail(){if(settled)return;settled=true;status.textContent="Study availability could not be verified. Please contact the research team.";}
- const deadline=setTimeout(fail,15000);
- window.museStudyStatus=function(s){
-  if(settled)return;
-  if(!s||s.protocol!==PROTOCOL||s.build!==EXPECTED_BUILD||typeof s.mainOpen!=="boolean"||typeof s.previewOpen!=="boolean"||(s.mainOpen&&s.previewOpen)){fail();return;}
-  settled=true;clearTimeout(deadline);
-  if(s.mainOpen){const url=new URL(APP_URL);for(const k of keys)url.searchParams.set(k,params.get(k));enter(url.href,"Start study");}
-  else status.textContent="The study is not accepting Prolific submissions at this time. Please contact the research team through Prolific.";
- };
- const script=document.createElement("script"),endpoint=new URL(APP_URL);endpoint.searchParams.set("muse_status","1");endpoint.searchParams.set("_",String(Date.now()));script.src=endpoint.href;script.async=true;script.onerror=fail;script.referrerPolicy="no-referrer";document.head.appendChild(script);
-}
+const p=new URLSearchParams(location.search),keys=["PROLIFIC_PID","STUDY_ID","SESSION_ID"];
+const invitation=keys.some(k=>p.has(k));
+const url=new URL(invitation?"./study/":"./preview/",location.href);
+if(invitation){for(const k of keys)for(const v of p.getAll(k))url.searchParams.append(k,v);}
+else if(p.get("review")==="1"){url.searchParams.set("review","1");}
+location.replace(url.href);
 </script>
 </body>
 </html>
